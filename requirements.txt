@@ -1,0 +1,5 @@
+taichi==1.7.1
+numpy==2.2.6
+matplotlib==3.10.9
+vtk==9.7.2
+pyevtk==1.7.0
