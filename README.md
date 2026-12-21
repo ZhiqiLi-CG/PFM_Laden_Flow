@@ -46,6 +46,7 @@ python run.py --scene SCENE [--method METHOD] [--frames N] [--out DIR] [--seed S
   `semi_lagrangian`.
 - `--frames`: number of output frames (default 170).
 - `--out`: output directory (default `logs/<scene>_<method>/`).
+- `--seed`: seed of the random initial sediment positions (default 0).
 - `--set`: overrides a parameter of `pfm/params.py`, for example `--set Re=5.5`.
 
 All examples run on a 128 x 256 x 128 grid with 8 flow-map particles per cell.
@@ -69,6 +70,19 @@ All examples run on a 128 x 256 x 128 grid with 8 flow-map particles per cell.
 | Ink torus breakup comparison | Fig. 16 | `python run.py --scene torus_breakup_comparison --frames 420 --method pfm` |
 
 For the comparison figures (Fig. 15 and Fig. 16) run the same command once per method.
+
+## Output
+
+- `vtks/field_NNN.vtu`: positions of the sediment particle clusters of frame `NNN`, in grid units (the domain
+  is 128 x 256 x 128 and the sediment settles along +y).
+- `vtks/field_NNN.vti`: grid fields of frame `NNN`: `vorticity` (magnitude), `pvelocity` (magnitude of the
+  sediment velocity) and `sediment` (sediment concentration). `field_000.vti` holds the initial vorticity and
+  the obstacle mask `solid`.
+- `vort_2D/NNN.jpg`: vorticity on the middle slice, as a quick look.
+- `params.json`: the parameters of the run.
+
+The `.vtu` and `.vti` sequences open directly in ParaView (File > Open, select the `field_..vtu` group) and
+in Houdini.
 
 ## Parameters
 
@@ -96,20 +110,7 @@ every 1000 time units in `dripping` and once every 2000 time units in the other 
 Reynolds number quoted in the paper is three times this value: the paper's Re = 16.5, 18, 19.5, 21, 30 of
 Fig. 5 are `Re=5.5, 6, 6.5, 7, 10`, and Re = 15 of Fig. 16 is `Re=5`.
 
-## Output
-
-- `vtks/field_NNN.vtu`: positions of the sediment particle clusters of frame `NNN`, in grid units (the domain
-  is 128 x 256 x 128 and the sediment settles along +y).
-- `vtks/field_NNN.vti`: grid fields of frame `NNN`: `vorticity` (magnitude), `pvelocity` (magnitude of the
-  sediment velocity) and `sediment` (sediment concentration). `field_000.vti` holds the initial vorticity and
-  the obstacle mask `solid`.
-- `vort_2D/NNN.jpg`: vorticity on the middle slice, as a quick look.
-- `params.json`: the parameters of the run.
-
-The `.vtu` and `.vti` sequences open directly in ParaView (File > Open, select the `field_..vtu` group) and
-in Houdini.
-
-## Code layout
+## Layout
 
 ```
 run.py                 command line entry
