@@ -1,11 +1,9 @@
 # Particle-Laden Fluid on Flow Maps
 
-Code for the paper
+Official code for **Particle-Laden Fluid on Flow Maps** (ACM Transactions on Graphics, SIGGRAPH Asia 2024)
+by Zhiqi Li, Duowen Chen, Candong Lin, Jinyuan Liu and Bo Zhu.
 
-> **Particle-Laden Fluid on Flow Maps**
-> Zhiqi Li, Duowen Chen, Candong Lin, Jinyuan Liu, Bo Zhu.
-> ACM Transactions on Graphics (SIGGRAPH Asia 2024).
-> [arXiv:2409.06246](https://arxiv.org/abs/2409.06246) · [project page](https://pearseven.github.io/LadenFlowProject/) · [video](https://www.youtube.com/watch?v=JzozR1t-sIE)
+[Paper](https://arxiv.org/abs/2409.06246) · [Project page](https://pearseven.github.io/LadenFlowProject/) · [Video](https://www.youtube.com/watch?v=JzozR1t-sIE)
 
 The paper simulates ink-like particle-laden flow: a dilute sediment phase, carried by Lagrangian particle
 clusters, settles in an incompressible fluid and drags it along. The fluid is advanced with particle flow maps
